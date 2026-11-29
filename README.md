@@ -35,6 +35,8 @@ Not built yet (deliberately out of Round 2 scope): additional verticals (consume
 
 Requires Docker. No API keys, no `.env`, no build step.
 
+On Windows, Docker Desktop needs the WSL2 backend: run `wsl --install` in an Administrator PowerShell and reboot once. Without it Docker Desktop installs but its engine never starts.
+
 ```bash
 docker compose up
 ```
