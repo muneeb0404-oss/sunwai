@@ -1,0 +1,454 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Sunwai — bolo, likh do</title>
+<style>
+  :root{
+    --cream:#fbf7ef;
+    --ink:#14261f;
+    --green:#0d3b2e;
+    --green-soft:#1c5a45;
+    --amber:#e8a33d;
+    --line:#e2d9c8;
+    --muted:#6b7a72;
+    --danger:#b3402c;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--cream);
+    color:var(--ink);
+    font-family:"Segoe UI",system-ui,-apple-system,"Noto Sans Devanagari",sans-serif;
+    font-size:17px;
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  header{
+    background:var(--green);
+    color:#f6f1e4;
+    padding:18px 20px 16px;
+  }
+  .brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:20px;letter-spacing:.2px}
+  .brand .dot{width:10px;height:10px;border-radius:50%;background:var(--amber);display:inline-block}
+  .tagline{margin:4px 0 0;color:#c9d8d1;font-size:14px}
+  main{max-width:680px;margin:0 auto;padding:20px 18px 60px}
+  .card{
+    background:#fff;
+    border:1px solid var(--line);
+    border-radius:16px;
+    padding:20px;
+    margin-bottom:16px;
+    box-shadow:0 1px 0 rgba(20,38,31,.04);
+  }
+  h1{font-size:26px;line-height:1.25;margin:0 0 6px}
+  h2{font-size:19px;margin:0 0 10px}
+  p{margin:0 0 12px}
+  .sub{color:var(--muted);font-size:15px}
+  button{
+    font-family:inherit;font-size:17px;font-weight:600;
+    border-radius:12px;border:1px solid transparent;
+    padding:14px 18px;cursor:pointer;
+    display:inline-flex;align-items:center;gap:9px;justify-content:center;
+    transition:transform .06s ease, background .15s ease;
+  }
+  button:active{transform:translateY(1px)}
+  .primary{background:var(--green);color:#fff;width:100%;font-size:18px;padding:16px}
+  .primary:hover{background:var(--green-soft)}
+  .primary.rec{background:var(--danger)}
+  .ghost{background:#fff;color:var(--green);border-color:var(--line)}
+  .ghost:hover{background:#f6f2e8}
+  .row{display:flex;gap:10px;flex-wrap:wrap}
+  .row > *{flex:1 1 0}
+  textarea, input{
+    width:100%;font-family:inherit;font-size:17px;color:var(--ink);
+    border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#fffdf8;
+  }
+  textarea{min-height:130px;resize:vertical;line-height:1.5}
+  label{display:block;font-size:14px;font-weight:600;color:var(--muted);margin:14px 0 6px;text-transform:uppercase;letter-spacing:.4px}
+  #status{margin:10px 0 0;font-size:15px;color:var(--muted);min-height:22px}
+  #status.live{color:var(--danger);font-weight:600}
+  .hint{font-size:14px;color:var(--muted);margin-top:8px}
+  .doc{
+    background:#fffdf8;border:1px dashed var(--line);border-radius:12px;
+    padding:22px;font-family:Georgia,"Noto Serif Devanagari",serif;font-size:16px;line-height:1.6;
+    white-space:pre-wrap;
+  }
+  .pill{
+    display:inline-block;background:#eef4f0;color:var(--green);
+    border-radius:100px;padding:5px 12px;font-size:13px;font-weight:700;margin-bottom:10px;
+  }
+  .note{
+    background:#fdf2e0;border:1px solid #f0dcb8;border-left:4px solid var(--amber);
+    border-radius:10px;padding:12px 14px;font-size:14px;color:#5a4525;margin-top:14px;
+  }
+  footer{color:var(--muted);font-size:13px;text-align:center;margin-top:26px}
+  .hidden{display:none !important}
+  @media print{
+    header,.no-print,footer{display:none !important}
+    body{background:#fff}
+    main{padding:0;max-width:none}
+    .card{border:0;box-shadow:none;padding:0}
+    .doc{border:0;padding:0;background:#fff}
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><span class="dot"></span> सुनवाई / Sunwai</div>
+  <p class="tagline">Bolo 60 second. Kagaz khud ban jayega.</p>
+</header>
+
+<main>
+  <!-- STEP 1 ------------------------------------------------------------ -->
+  <section id="step1" class="card">
+    <h1>Apni baat boliye</h1>
+    <p class="sub">Hindi, Hinglish ya apni bhasha mein. Jitna aaram se bologe, utna accha banega.</p>
+
+    <button id="micBtn" class="primary">🎙️ Bolna shuru karein</button>
+    <p id="status">Mic band hai.</p>
+
+    <label for="transcript">Aapki baat (sudhaar sakte hain)</label>
+    <textarea id="transcript" placeholder="Yahan aapki baat dikhegi..."></textarea>
+
+    <div class="row" style="margin-top:14px">
+      <button id="sampleBtn" class="ghost">Sample dekhein</button>
+      <button id="nextBtn" class="ghost">Aage badhein →</button>
+    </div>
+
+    <div class="note">Yeh ek demo hai. Sunwai kanoon ka salah nahi deta — draft banata hai, jise labour office mein verify karna zaroori hai.</div>
+  </section>
+
+  <!-- STEP 2 ------------------------------------------------------------ -->
+  <section id="step2" class="card hidden">
+    <h2>Do cheezein pakki kar lein</h2>
+    <p class="sub">Sunwai ne aapki baat se yeh nikala hai. Galat ho to theek kar dein.</p>
+
+    <label for="fEmployer">Employer / thekedar ka naam</label>
+    <input id="fEmployer" placeholder="jaise: Ganesh Yadav" />
+
+    <label for="fAmount">Kitna paisa baaki hai (₹)</label>
+    <input id="fAmount" inputmode="numeric" placeholder="jaise: 18000" />
+
+    <label for="fMonths">Kitne mahine se</label>
+    <input id="fMonths" inputmode="numeric" placeholder="jaise: 2" />
+
+    <label for="fWork">Kaam kya karte hain</label>
+    <input id="fWork" placeholder="jaise: security guard" />
+
+    <label for="fDistrict">Zila (district)</label>
+    <input id="fDistrict" placeholder="jaise: Gurugram" />
+
+    <label for="fState">Rajya (state)</label>
+    <input id="fState" placeholder="jaise: Haryana" />
+
+    <div class="row" style="margin-top:18px">
+      <button id="backBtn" class="ghost">← Peeche</button>
+      <button id="makeBtn" class="primary" style="flex:2 1 220px">Complaint banayein</button>
+    </div>
+  </section>
+
+  <!-- STEP 3 ------------------------------------------------------------ -->
+  <section id="step3" class="card hidden">
+    <span class="pill" id="forumPill">Forum</span>
+    <h2>Yeh paper labour office le jayega</h2>
+    <p class="sub" id="forumLine"></p>
+
+    <div class="doc" id="doc"></div>
+
+    <div class="row no-print" style="margin-top:18px">
+      <button id="speakBtn" class="primary" style="flex:2 1 220px">🔊 Sunkar dekhein</button>
+      <button id="printBtn" class="ghost">🖨️ Print / PDF</button>
+    </div>
+    <div class="row no-print" style="margin-top:10px">
+      <button id="waBtn" class="ghost">📱 WhatsApp message</button>
+      <button id="restartBtn" class="ghost">Naya shuru karein</button>
+    </div>
+
+    <div class="note no-print" id="followup"></div>
+    <div class="note no-print">Yeh draft hai. Labour office mein jaakar verify karein. Original documents saath le jayein.</div>
+  </section>
+
+  <footer>Sunwai · India Runs on Voice · demo</footer>
+</main>
+
+<script>
+(function () {
+  "use strict";
+
+  var $ = function (id) { return document.getElementById(id); };
+
+  var state = {
+    transcript: "",
+    listening: false,
+    recognition: null
+  };
+
+  var SAMPLE = "Sir, mera naam Ramesh Kumar hai. Main Gurugram mein security guard ka kaam karta hoon, site number 4, Sector 45. Ganesh Yadav contractor hai. Do mahine se paisa nahi diya, 18000 rupaye baaki hai. Attendance register ki photo mere paas hai, WhatsApp pe bhi message kiya tha. Bahut baar bola, woh taal raha hai.";
+
+  /* ---------------- speech in ---------------- */
+  function initRecognition() {
+    var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SR) return null;
+    var r = new SR();
+    r.lang = "hi-IN";
+    r.continuous = true;
+    r.interimResults = true;
+
+    var finalText = "";
+    r.onstart = function () {
+      finalText = $("transcript").value ? $("transcript").value.trim() + " " : "";
+      state.listening = true;
+      $("micBtn").classList.add("rec");
+      $("micBtn").textContent = "⏹️ Sunna band karein";
+      $("status").textContent = "Sun raha hoon... boliye.";
+      $("status").classList.add("live");
+    };
+    r.onresult = function (e) {
+      var interim = "";
+      for (var i = e.resultIndex; i < e.results.length; i++) {
+        var t = e.results[i][0].transcript;
+        if (e.results[i].isFinal) finalText += t + " ";
+        else interim += t;
+      }
+      $("transcript").value = (finalText + interim).trim();
+    };
+    r.onerror = function (e) {
+      $("status").textContent = "Mic kaam nahi kar raha (" + e.error + "). Neeche likh dein ya Sample dekhein.";
+      $("status").classList.remove("live");
+      stopUI();
+    };
+    r.onend = function () { stopUI(); };
+    return r;
+  }
+
+  function stopUI() {
+    state.listening = false;
+    $("micBtn").classList.remove("rec");
+    $("micBtn").textContent = "🎙️ Bolna shuru karein";
+    if (!$("status").textContent.indexOf("Mic kaam nahi")) {
+      $("status").textContent = "Sun liya. Ab 'Aage badhein' dabayein.";
+    }
+    $("status").classList.remove("live");
+  }
+
+  $("micBtn").addEventListener("click", function () {
+    if (!state.recognition) state.recognition = initRecognition();
+    if (!state.recognition) {
+      $("status").textContent = "Is browser mein mic support nahi hai. Neeche likh dein ya Sample dekhein.";
+      return;
+    }
+    if (state.listening) state.recognition.stop();
+    else { try { state.recognition.start(); } catch (err) { state.recognition.stop(); } }
+  });
+
+  /* ---------------- extract facts ---------------- */
+  function extract(text) {
+    var out = { employer: "", amount: "", months: "", work: "", district: "", state: "" };
+    var t = " " + text.replace(/\s+/g, " ") + " ";
+
+    var amt = t.match(/(?:₹|rs\.?|rupees?|rupaye|rupay)\s*([0-9][0-9,]{2,9})/i);
+    if (!amt) amt = t.match(/([0-9][0-9,]{3,9})\s*(?:rupees?|rupaye|rupay|rs\b)/i);
+    if (amt) out.amount = amt[1].replace(/,/g, "");
+
+    var mon = t.match(/([0-9]{1,2}|ek|do|teen|char|paanch|chhe)\s*(?:mahine|mahina|months?|month)\b/i);
+    if (mon) out.months = mon[1];
+
+    var emp = t.match(/(?:contractor|thekedar|thekedaar|malik|seth|company)\s+(?:ka\s+naam\s+)?([A-Z][a-zA-Z]+(?:\s+[A-Z][a-zA-Z]+)?)/);
+    if (!emp) emp = t.match(/([A-Z][a-zA-Z]+(?:\s+[A-Z][a-zA-Z]+)?)\s+(?:contractor|thekedar|thekedaar|malik|seth)\b/);
+    if (emp) out.employer = emp[1];
+
+    if (/security\s*guard|chowkidar/i.test(t)) out.work = "security guard";
+    else if (/driver|chalak/i.test(t)) out.work = "driver";
+    else if (/mazdoor|labour|labor|helper/i.test(t)) out.work = "labour / helper";
+    else if (/safai|cleaning|housekeep/i.test(t)) out.work = "housekeeping";
+    else if (/tailor|darzi/i.test(t)) out.work = "tailoring";
+    else if (/delivery|swiggy|zomato/i.test(t)) out.work = "delivery partner";
+    else if (/cook|khana|chef/i.test(t)) out.work = "cook";
+
+    if (/gurugram|gurgaon/i.test(t)) { out.district = "Gurugram"; out.state = "Haryana"; }
+    else if (/delhi/i.test(t)) { out.district = "New Delhi"; out.state = "Delhi"; }
+    else if (/noida|gautam/i.test(t)) { out.district = "Gautam Buddha Nagar"; out.state = "Uttar Pradesh"; }
+    else if (/mumbai|bombay/i.test(t)) { out.district = "Mumbai"; out.state = "Maharashtra"; }
+    else if (/patna|bihar/i.test(t)) { out.district = "Patna"; out.state = "Bihar"; }
+
+    return out;
+  }
+
+  var numWord = { ek: "1", do: "2", teen: "3", char: "4", paanch: "5", chhe: "6" };
+
+  /* ---------------- forums ---------------- */
+  function pickForum(d) {
+    return {
+      name: "Labour-cum-Conciliation Officer",
+      line: "Office of the Deputy Labour Commissioner, District " + d.district + ", " + d.state,
+      ground: "Code on Wages, 2019 (Section 45) — claim for unpaid wages",
+      limitation: "Wages ke case 3 saal ke andar file kar sakte hain (Limitation Act, 1963)."
+    };
+  }
+
+  /* ---------------- document ---------------- */
+  function inr(n) {
+    var v = Number(String(n).replace(/[^0-9]/g, ""));
+    if (!v) return "₹" + n;
+    return "₹" + v.toLocaleString("en-IN");
+  }
+
+  function buildDoc(d) {
+    var today = new Date();
+    var dateStr = today.getDate() + "/" + (today.getMonth() + 1) + "/" + today.getFullYear();
+    var months = numWord[String(d.months).toLowerCase()] || d.months || "____";
+    var forum = pickForum(d);
+
+    var lines = [
+      "To,",
+      "The Labour-cum-Conciliation Officer,",
+      forum.line,
+      "",
+      "Subject: Complaint regarding non-payment of wages of " + inr(d.amount) + " for " + months + " month(s) — " + (d.work || "work") + " — request for conciliation and recovery of dues.",
+      "",
+      "Respected Sir/Madam,",
+      "",
+      "1. I, " + (d.name || "the complainant") + ", work as a " + (d.work || "worker") + " at " + (d.site || "the site mentioned below") + " in district " + d.district + ", " + d.state + ". My mobile number is " + (d.phone || "____________") + ".",
+      "2. I was engaged by " + (d.employer || "my employer") + " (the employer) for the said work. The agreed wage and working arrangements were settled orally and are corroborated by the attendance record and messages enclosed herewith.",
+      "3. I have worked as directed and without complaint. However, " + months + " month(s) of my wages, amounting to " + inr(d.amount) + ", remain unpaid. Despite repeated oral requests and messages, the employer has neither paid the dues nor given any valid reason in writing.",
+      "4. I am unable to engage a lawyer or pursue this in English, and I am filing this complaint in person. The facts stated are from my own knowledge and from the records enclosed.",
+      "5. I therefore request you to kindly take this complaint on record, issue notice to the employer, hold conciliation under the Code on Wages, 2019, and direct the employer to pay my withheld wages of " + inr(d.amount) + " along with such compensation as is due.",
+      "",
+      "Declaration: The facts stated in this complaint are true to the best of my knowledge and belief. I undertake to produce the originals of the enclosed documents on demand.",
+      "",
+      "Place: " + d.district + "                          Date: " + dateStr,
+      "",
+      "Signature / Thumb impression: ______________________________",
+      "Name: " + (d.name || "____________________"),
+      "",
+      "Annexures:",
+      "1. Attendance register / duty roster (photo enclosed)",
+      "2. WhatsApp messages and call records with the employer",
+      "3. Identity proof of the complainant",
+      "4. Any wage slip, appointment message or site pass",
+      "",
+      "— Drafted with Sunwai. To be verified at the labour office before submission. —"
+    ];
+    return lines.join("\n");
+  }
+
+  function whatsappText(d) {
+    var months = numWord[String(d.months).toLowerCase()] || d.months;
+    return "Namaste " + (d.employer || "sir") + " ji,\n\n" +
+      "Main " + (d.name || "aapka worker") + ", " + (d.work || "kaam") + ", site " + (d.site || "") + ". " +
+      months + " mahine ka " + inr(d.amount) + " bakaya hai. Kai baar bol chuka hoon.\n\n" +
+      "Agar 7 din mein payment nahi aaya, to main Labour Commissioner office mein likhit complaint de dunga. " +
+      "Bhavna kharab nahi chahta, sirf apna paisa chahta hoon.\n\n— " + (d.name || "");
+  }
+
+  /* ---------------- speak back ---------------- */
+  function speak(text) {
+    if (!("speechSynthesis" in window)) { alert("Is browser mein awaaz support nahi hai."); return; }
+    window.speechSynthesis.cancel();
+    var u = new SpeechSynthesisUtterance(text);
+    u.lang = "hi-IN";
+    u.rate = 0.95;
+    window.speechSynthesis.speak(u);
+  }
+
+  /* ---------------- flow ---------------- */
+  var data = {};
+
+  $("sampleBtn").addEventListener("click", function () {
+    $("transcript").value = SAMPLE;
+    $("status").textContent = "Sample bhar diya. 'Aage badhein' dabayein.";
+  });
+
+  $("nextBtn").addEventListener("click", function () {
+    var text = $("transcript").value.trim();
+    if (text.length < 12) {
+      $("status").textContent = "Pehle apni baat bolein ya likhein (kam se kam ek line).";
+      return;
+    }
+    state.transcript = text;
+    var f = extract(text);
+    var nameM = text.match(/(?:mera naam|my name is|naam)\s+([A-Z][a-zA-Z]+(?:\s+[A-Z][a-zA-Z]+)?)/);
+    data = {
+      name: nameM ? nameM[1] : "Ramesh Kumar",
+      employer: f.employer, amount: f.amount, months: f.months,
+      work: f.work, district: f.district, state: f.state, site: "",
+      phone: ""
+    };
+    var siteM = text.match(/(?:site|sector)\s*(?:number|no\.?)?\s*([0-9]{1,3})/i);
+    if (siteM) data.site = "site " + siteM[1];
+
+    $("fEmployer").value = data.employer || "";
+    $("fAmount").value = data.amount || "";
+    $("fMonths").value = data.months || "";
+    $("fWork").value = data.work || "";
+    $("fDistrict").value = data.district || "";
+    $("fState").value = data.state || "";
+
+    $("step1").classList.add("hidden");
+    $("step2").classList.remove("hidden");
+    $("step2").scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+
+  $("backBtn").addEventListener("click", function () {
+    $("step2").classList.add("hidden");
+    $("step1").classList.remove("hidden");
+  });
+
+  $("makeBtn").addEventListener("click", function () {
+    data.employer = $("fEmployer").value.trim();
+    data.amount = $("fAmount").value.trim();
+    data.months = $("fMonths").value.trim();
+    data.work = $("fWork").value.trim();
+    data.district = $("fDistrict").value.trim();
+    data.state = $("fState").value.trim();
+    if (!data.amount || !data.months || !data.district) {
+      alert("Paisa, mahine aur zila — teeno bhar dein.");
+      return;
+    }
+    var forum = pickForum(data);
+    $("forumPill").textContent = forum.name;
+    $("forumLine").textContent = forum.line + " · " + forum.ground;
+
+    $("doc").textContent = buildDoc(data);
+
+    var fdate = new Date(Date.now() + 30 * 24 * 60 * 60 * 1000);
+    $("followup").textContent =
+      "Follow-up: " + fdate.getDate() + "/" + (fdate.getMonth() + 1) + "/" + fdate.getFullYear() +
+      " ko office jaakar status poochhein. " + forum.limitation;
+
+    $("step2").classList.add("hidden");
+    $("step3").classList.remove("hidden");
+    $("step3").scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+
+  $("speakBtn").addEventListener("click", function () {
+    speak("Aapki complaint ban gayi hai. " + (data.employer || "Employer") + " ke khilaf " +
+      inr(data.amount) + " ki wages ke liye, " + (data.district || "") + " ke Labour Commissioner office mein. " +
+      "Aap print karein, aur teen cheezein saath le jayein: attendance ki photo, WhatsApp message, aur apna pehchaan patra. " +
+      "Aapka follow-up " + "30 din baad" + " hai.");
+  });
+
+  $("printBtn").addEventListener("click", function () { window.print(); });
+
+  $("waBtn").addEventListener("click", function () {
+    var t = whatsappText(data);
+    if (navigator.clipboard) {
+      navigator.clipboard.writeText(t).then(function () {
+        alert("WhatsApp message copy ho gaya. Employer ko bhej dein.");
+      }).catch(function () { window.prompt("Copy karein:", t); });
+    } else { window.prompt("Copy karein:", t); }
+  });
+
+  $("restartBtn").addEventListener("click", function () {
+    $("transcript").value = "";
+    $("status").textContent = "Mic band hai.";
+    $("step3").classList.add("hidden");
+    $("step1").classList.remove("hidden");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+})();
+</script>
+</body>
+</html>
