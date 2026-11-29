@@ -12,7 +12,7 @@ Built for **India Runs on Voice** (Scaler × Wispr Flow), track 01 — Civic ser
 
 Ramesh is 44, a security guard in Gurugram from Chhapra. His contractor owes him Rs 18,000 for two months. He speaks Hindi and Bhojpuri fluently. He cannot write a formal complaint in English, he does not know that his forum is the **Labour-cum-Conciliation Officer**, and when a reply finally arrives he cannot read it. His evidence — an attendance register photo, WhatsApp messages, a supervisor's number — is real and completely unusable.
 
-Today his options are an agent who charges Rs 500–5,000, or giving up. A form-first product loses him at screen one: every field assumes he can type English and already knows which office to approach. A voice-first product starts where he already is — talking.
+Today his options are to pay an agent Rs 500–5,000, or to give up. A form-first product loses him at screen one: every field assumes he can type English and already knows which office to approach. A voice-first product starts where he already is — talking.
 
 ## What Sunwai does
 
@@ -64,7 +64,7 @@ No analytics, no third-party scripts, no audio or transcript leaves the browser 
 
 ## Honest limitations
 
-- Speech recognition quality depends on the browser and the network (Chrome's recogniser is cloud-backed). Firefox has no `SpeechRecognition`, so it falls to typed input.
+- Speech recognition quality depends on the browser and the network (Chrome's recogniser is cloud-backed). Firefox has no `SpeechRecognition`, so it falls back to typed input.
 - Extraction is rule-based, so unusual phrasing needs the confirmation step to correct it. That step is the design, not a patch.
 - The generated document is a **draft**, stamped as such, to be verified at the labour office.
 - Round 2 scope is one vertical. The engine is the reusable part.

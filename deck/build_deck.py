@@ -144,8 +144,8 @@ story += [
     ]),
     Paragraph("The design consequence", H2),
     Paragraph(
-        "Voice in, paper out, voice back. Speak to confirm by voice to generate the document to hear it read aloud to "
-        "hear the reply read aloud. No screen in this loop requires reading English.", BODY),
+        "Voice in, paper out, voice back: speak to confirm, confirm to generate, then hear the draft and the office's "
+        "reply read aloud in the same language. No screen in this loop requires reading English.", BODY),
     PageBreak(),
 ]
 
@@ -246,7 +246,7 @@ story += [
         "one where a correctly addressed paper changes the outcome fastest.",
         "Adjacent verticals reuse the same pipeline with a different forum rule and a different template: "
         "consumer complaints, RTI, bank ombudsman, cyber fraud.",
-        "Revenue paths, in order of realism: CSR/CSR-linked legal aid programmes, NGO and union licences per "
+        "Revenue paths, in order of realism: CSR-funded legal aid programmes, NGO and union licences per "
         "counter, government department deployments, and eventually a per-filing fee paid by the institution, "
         "never by the worker.",
     ]),
